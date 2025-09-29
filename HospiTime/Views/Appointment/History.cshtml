@@ -1,0 +1,25 @@
+﻿<h2>Appointment History</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Specialty</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Patient</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Doctor.Name</td>
+                <td>@item.Doctor.Specialty</td>
+                <td>@item.Date.ToShortDateString()</td>
+                <td>@item.Time</td>
+                <td>@item.PatientName</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,44 @@
+﻿<h2>Book an Appointment</h2>
+
+<form method="get">
+    <input type="text" name="doctorName" placeholder="Doctor Name" />
+    <input type="text" name="specialty" placeholder="Specialty" />
+    <button type="submit">Filter</button>
+</form>
+
+@if (ViewBag.Doctors != null)
+{
+    <div class="row">
+        @foreach (var doc in ViewBag.Doctors)
+        {
+            <div class="col-md-4" style="margin-top:20px;">
+                <div class="card">
+                    <img src="@doc.ImageUrl" class="card-img-top" alt="@doc.Name" style="height:250px; object-fit:cover;" />
+                    <div class="card-body">
+                        <h5 class="card-title">@doc.Name</h5>
+                        <p class="card-text">@doc.Specialty</p>
+
+                        <form method="post" asp-action="Book">
+                            <input type="hidden" name="DoctorId" value="@doc.Id" />
+                            <input type="text" name="PatientName" placeholder="Your Name" required class="form-control" />
+                            <input type="date" name="Date" required class="form-control" />
+                            <input type="time" name="Time" required class="form-control" />
+                            <button type="submit" class="btn btn-primary mt-2">Complete Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <p style="color:green">@TempData["Success"]</p>
+}
+@if (TempData["Error"] != null)
+{
+    <p style="color:red">@TempData["Error"]</p>
+}
+}
+}
